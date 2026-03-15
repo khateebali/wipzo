@@ -29,31 +29,34 @@ export function Layout({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex flex-col bg-background text-foreground selection:bg-accent selection:text-primary">
       {/* Sticky Navbar */}
       <header
-        className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+        className={`fixed top-0 w-full z-50 transition-all duration-200 border-b ${
           isScrolled
-            ? "bg-background/95 backdrop-blur-md border-b border-border shadow-sm py-3"
-            : "bg-background py-5"
+            ? "bg-background/95 backdrop-blur-md border-border shadow-sm"
+            : "bg-background border-border/50"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="flex flex-col items-start leading-none cursor-pointer group">
-            <span className="font-display font-extrabold text-2xl tracking-tight text-primary group-hover:text-accent transition-colors">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 grid grid-cols-[1fr_auto_1fr] items-center gap-8">
+
+          {/* Left: Logo */}
+          <Link href="/" className="flex flex-col items-start leading-none cursor-pointer group w-fit">
+            <span className="font-display font-extrabold text-xl tracking-tight text-primary group-hover:text-accent transition-colors duration-150">
               WIPZO
             </span>
-            <span className="text-[10px] tracking-[0.25em] text-muted-foreground font-semibold mt-0.5">
-              ENTERPRISES
+            <span className="text-[9px] tracking-[0.3em] text-muted-foreground font-semibold uppercase mt-[2px]">
+              Enterprises
             </span>
           </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-7">
+          {/* Center: Nav links — always truly centered */}
+          <nav className="hidden md:flex items-center gap-6">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 href={link.path}
-                className={`text-sm font-medium transition-colors hover:text-accent ${
-                  location === link.path ? "text-primary font-semibold" : "text-muted-foreground"
+                className={`text-[13px] font-medium whitespace-nowrap transition-colors duration-150 hover:text-primary ${
+                  location === link.path
+                    ? "text-primary font-semibold"
+                    : "text-muted-foreground"
                 }`}
               >
                 {link.name}
@@ -61,50 +64,59 @@ export function Layout({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
 
-          {/* CTA — separated from nav */}
-          <div className="hidden md:flex items-center pl-7 border-l border-border">
+          {/* Right: CTA */}
+          <div className="hidden md:flex items-center justify-end">
             <Link href="/contact">
-              <Button className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold rounded-none tracking-wide text-xs uppercase px-5 h-9 shadow-none">
+              <Button
+                size="sm"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-none font-semibold tracking-widest text-[11px] uppercase px-5 h-9 shadow-none transition-colors duration-150"
+              >
                 Request Proposal
               </Button>
             </Link>
           </div>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            className="md:hidden text-primary p-2"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {/* Mobile: hamburger aligned right */}
+          <div className="md:hidden col-start-3 flex justify-end">
+            <button
+              className="text-primary p-1.5 -mr-1"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Nav */}
         {mobileMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 w-full bg-background border-b border-border shadow-lg p-4 flex flex-col space-y-4">
+          <div className="md:hidden absolute top-full left-0 w-full bg-background border-b border-border shadow-lg py-4 px-6 flex flex-col gap-1">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 href={link.path}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`text-base font-medium py-2 px-4 rounded-md transition-colors ${
-                  location === link.path ? "bg-muted text-primary" : "text-muted-foreground hover:bg-muted/50"
+                className={`text-sm font-medium py-2.5 px-3 transition-colors ${
+                  location === link.path
+                    ? "text-primary font-semibold bg-muted"
+                    : "text-muted-foreground hover:text-primary hover:bg-muted/50"
                 }`}
               >
                 {link.name}
               </Link>
             ))}
-            <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
-              <Button className="w-full rounded-none tracking-wide text-xs uppercase mt-4">
-                Request Proposal
-              </Button>
-            </Link>
+            <div className="pt-3 mt-2 border-t border-border">
+              <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
+                <Button className="w-full rounded-none tracking-widest text-[11px] uppercase font-semibold h-10">
+                  Request Proposal
+                </Button>
+              </Link>
+            </div>
           </div>
         )}
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 pt-[80px]">
+      <main className="flex-1 pt-16">
         {children}
       </main>
 
