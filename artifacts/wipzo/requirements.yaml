@@ -1,0 +1,21 @@
+packages:
+  "react-hook-form": "Form state management for the contact page"
+  "@hookform/resolvers": "Zod validation integration for forms"
+
+images:
+  - path: "artifacts/wipzo/public/images/leader-1.png"
+    description: "Professional corporate headshot of a South Asian man in a dark navy suit and tie, neutral grey background, high-end studio lighting, looking confident and institutional"
+    aspect_ratio: "1:1"
+  - path: "artifacts/wipzo/public/images/leader-2.png"
+    description: "Professional corporate headshot of a South Asian man in a dark navy suit, neutral grey background, high-end studio lighting, serious and disciplined look"
+    aspect_ratio: "1:1"
+  - path: "artifacts/wipzo/public/images/leader-3.png"
+    description: "Professional corporate headshot of a South Asian man in a charcoal suit, neutral grey background, high-end studio lighting, forward-thinking and professional"
+    aspect_ratio: "1:1"
+  - path: "artifacts/wipzo/public/images/leader-4.png"
+    description: "Professional corporate headshot of a South Asian woman in elegant professional corporate attire, neutral grey background, high-end studio lighting, confident and strategic"
+    aspect_ratio: "1:1"
+
+notes:
+  - This is a static frontend website as requested.
+  - A mock TanStack mutation is included for the contact form to demonstrate interactive wiring without a real backend.

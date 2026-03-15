@@ -1,0 +1,283 @@
+You’ve already structured this **very well**. It reads like a professional institutional website brief. I’ll refine it slightly so it becomes a **clean website architecture document** that a **designer or developer can directly build from**. I will also improve a few lines so the tone stays **corporate, credible, and government-appropriate**.
+
+---
+
+# WIPZO – Website Structure (Refined Homepage Wireframe)
+
+## 1. Top Navigation (Minimal Structure)
+
+**Menu**
+
+* Home
+* About
+* Services
+* Government Projects
+* Leadership
+* Contact
+
+**Primary CTA (Top Right Button)**
+**Request Proposal**
+
+Clean header. No dropdown clutter.
+
+---
+
+# 2. Hero Section (First Screen)
+
+**Left Side**
+
+**Headline**
+
+> Structured Government Execution & Global Business Support
+
+**Supporting Line**
+
+> Wipzo Enterprises delivers disciplined operational execution for government institutions and structured outsourcing support for global organisations.
+
+**Buttons**
+
+* Government Engagement
+* Business & Outsourcing Services
+
+**Right Side Visual**
+
+Use a **clean institutional visual**, not flashy:
+
+Options:
+
+* Operations / workforce coordination image
+* Structured systems illustration
+* Institutional operations visual
+
+No sliders.
+No animations.
+
+---
+
+# 3. Who We Are
+
+Short introduction (3–4 lines)
+
+> Wipzo Enterprises is an operations-focused organisation delivering structured workforce deployment, government project execution, and global business support services.
+>
+> Built through large-scale defence and institutional assignments across India, the company operates under compliance-driven systems, defined reporting structures, and disciplined workforce management.
+
+### Core Areas
+
+**Government & Defence Execution**
+Operational support, manpower deployment, and facility coordination for institutional and defence-aligned projects.
+
+**Workforce & Facility Management**
+Structured workforce mobilisation, vendor coordination, and operational supervision across regulated environments.
+
+**Global Business Support**
+Legal, administrative, technical, and digital support services delivered through disciplined outsourcing frameworks.
+
+---
+
+# 4. Our Experience (Credibility Snapshot)
+
+Clean **4-column metric grid**
+
+* **500+ Professionals Deployed**
+* **Multi-State Operations**
+* **Ministry-Level Project Execution**
+* **20% Operational Efficiency Improvement**
+
+Keep typography simple.
+No dramatic counters or animations.
+
+---
+
+# 5. Government & Institutional Work
+
+Short introduction:
+
+> Wipzo has delivered structured manpower and operational coordination for defence-aligned and institutional projects across India, operating within defined reporting frameworks and regulatory oversight.
+
+### Project Highlights
+
+**Indian Air Force – Service Agreement**
+
+Scope:
+Provision of specialised dental professionals under a structured service agreement.
+
+Execution:
+Deployment, compliance documentation, and reporting coordination.
+
+---
+
+**Amarnath Yatra – Staffing & Coordination**
+
+Scope:
+Large-scale manpower deployment during the pilgrimage.
+
+Execution:
+Operational staffing, supervision, and coordination in high-volume conditions.
+
+---
+
+**Ministry of Defence Linked Assignments**
+
+Scope:
+Operational support and workforce deployment for ministry-aligned requirements.
+
+Execution:
+Structured vendor coordination and regulatory compliance.
+
+**Button**
+
+View Government Projects
+
+---
+
+# 6. Business & Outsourcing Services
+
+Short introduction:
+
+> Alongside institutional operations, Wipzo provides structured outsourcing support to businesses and international organisations seeking disciplined execution and operational reliability.
+
+### Service Blocks
+
+**Legal Support Services**
+Legal process outsourcing, drafting support, and structured documentation workflows.
+
+**Backend & Administrative Support**
+Process support, documentation management, and administrative coordination.
+
+**Software & Technology Support**
+Platform support, system development, and workflow automation.
+
+**Digital & Performance Support**
+Digital infrastructure management, campaign support, and performance monitoring.
+
+Button:
+
+View All Services
+
+---
+
+# 7. How We Work (Trust Building Section)
+
+Simple **4-step structure**
+
+**1. Requirement Assessment**
+Understanding operational scope, compliance needs, and workforce requirements.
+
+**2. Structured Deployment**
+Mobilising teams through defined SOP-based workflows.
+
+**3. Reporting & Monitoring**
+Regular reporting, operational supervision, and performance tracking.
+
+**4. Compliance & Review**
+Periodic review ensuring adherence to regulatory and institutional standards.
+
+---
+
+# 8. Governance & Compliance
+
+Simple credibility bullets:
+
+* NDA-protected operational teams
+* Defined reporting and escalation structures
+* Audit-ready documentation systems
+* Regulatory awareness across India, UK, and UAE frameworks
+* Risk-controlled deployment models
+
+No heavy legal paragraphs.
+
+---
+
+# 9. Leadership Team Section
+
+Introduction:
+
+> Wipzo Enterprises is led by a multidisciplinary leadership team combining operational execution, legal governance, technology architecture, and strategic brand development.
+
+Then **4 leadership cards**
+
+* Mohammad Safeer Husain
+  Managing Director – Operations & Institutional Projects
+
+* Mohammad Junaid
+  Head – Legal Process & Compliance
+
+* Md. Ali Niazi
+  Head – Technology, Strategy & Innovation
+
+* Avisha Saxena
+  Head – Brand Strategy, Marketing & Growth
+
+Each card → **View Profile**
+
+Full bios appear on **Leadership Page**.
+
+---
+
+# 10. Contact Section
+
+Two engagement categories:
+
+**Government & Institutional Engagements**
+
+**Business Support & Outsourcing Services**
+
+### Contact Form
+
+Fields:
+
+* Name
+* Organisation
+* Requirement
+* Email
+* Phone
+
+Button:
+
+**Submit Enquiry**
+
+---
+
+# Branding Structure Recommendation
+
+Your **Option 2 is the most strategic**.
+
+### Best Structure
+
+**Wipzo Enterprises**
+(Government & Institutional Projects)
+
+**Wipzo Global**
+(Global Business & Outsourcing Services)
+
+Reason:
+
+* Keeps **government credibility separate**
+* Makes **global outsourcing scalable**
+* Future **separate website possible**
+* Avoids confusion for defence clients
+
+Structure example:
+
+```
+Wipzo Enterprises
+│
+├ Government & Institutional Operations
+│
+└ Wipzo Global
+   Global Business & Outsourcing Services
+```
+
+---
+
+# If you want, I can also create:
+
+**1️⃣ Full Website Sitemap (10–12 pages)**
+**2️⃣ Complete Services Page Structure**
+**3️⃣ Government Projects Page Layout**
+**4️⃣ A Premium Homepage Design Layout (like McKinsey / Deloitte style)**
+**5️⃣ The exact text copy a developer can paste into Webflow/WordPress**
+
+Just say **“Make the full Wipzo website blueprint.”**
+It will look **like a consulting firm / defence contractor level website.**
