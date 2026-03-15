@@ -14,7 +14,7 @@ export default function Home() {
             <div className="inline-block px-4 py-1.5 border border-white/20 bg-white/5 backdrop-blur-sm rounded-none text-xs font-semibold tracking-widest uppercase text-white/80">
               Institutional Grade Execution
             </div>
-            <h1 className="text-4xl md:text-6xl font-display font-bold leading-[1.1] tracking-tight text-white">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold leading-[1.15] tracking-tight text-white">
               Structured Government Execution & Global Business Support
             </h1>
             <p className="text-lg md:text-xl text-white/70 leading-relaxed font-light">

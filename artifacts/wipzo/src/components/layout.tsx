@@ -47,7 +47,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden md:flex items-center gap-7">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
@@ -59,12 +59,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 {link.name}
               </Link>
             ))}
+          </nav>
+
+          {/* CTA — separated from nav */}
+          <div className="hidden md:flex items-center pl-7 border-l border-border">
             <Link href="/contact">
-              <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-semibold rounded-none tracking-wide text-xs uppercase px-6">
+              <Button className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold rounded-none tracking-wide text-xs uppercase px-5 h-9 shadow-none">
                 Request Proposal
               </Button>
             </Link>
-          </nav>
+          </div>
 
           {/* Mobile Menu Toggle */}
           <button
