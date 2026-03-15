@@ -1,20 +1,47 @@
+import { useState } from "react";
 import { Link } from "wouter";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { CheckCircle2, Shield, Users, Globe2, Briefcase, Landmark, Scaling } from "lucide-react";
+import { useSubmitContact, contactFormSchema, type ContactFormData } from "@/hooks/use-contact";
 
 export default function Home() {
+  const [modalOpen, setModalOpen] = useState(false);
+  const submitContact = useSubmitContact();
+
+  const form = useForm<ContactFormData>({
+    resolver: zodResolver(contactFormSchema),
+    defaultValues: { name: "", organisation: "", requirement: "", email: "", phone: "", message: "" },
+  });
+
+  function onSubmit(data: ContactFormData) {
+    submitContact.mutate(data, {
+      onSuccess: () => {
+        form.reset();
+        setModalOpen(false);
+      },
+    });
+  }
+
   return (
     <div className="w-full">
       {/* HERO SECTION */}
       <section className="relative min-h-[85vh] flex items-center bg-primary overflow-hidden">
         {/* Top-right Request Proposal button */}
         <div className="absolute top-6 right-6 sm:right-10 z-20">
-          <Link href="/contact">
-            <Button className="rounded-none bg-accent hover:bg-accent/90 text-primary font-bold h-10 px-6 text-xs uppercase tracking-widest shadow-none">
-              Request Proposal
-            </Button>
-          </Link>
+          <Button
+            onClick={() => setModalOpen(true)}
+            className="rounded-none bg-accent hover:bg-accent/90 text-primary font-bold h-10 px-6 text-xs uppercase tracking-widest shadow-none"
+          >
+            Request Proposal
+          </Button>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-20">
@@ -274,6 +301,135 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      {/* Submit Requirement Modal */}
+      <Dialog open={modalOpen} onOpenChange={setModalOpen}>
+        <DialogContent className="max-w-2xl rounded-none p-0 gap-0 overflow-hidden">
+          <div className="bg-primary px-8 py-6">
+            <DialogHeader>
+              <DialogTitle className="text-white text-xl font-display font-bold tracking-tight">Submit Requirement</DialogTitle>
+              <DialogDescription className="text-white/60 text-sm mt-1">
+                Fill in your details and our team will reach out within 24 hours.
+              </DialogDescription>
+            </DialogHeader>
+          </div>
+
+          <div className="px-8 py-8">
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-[11px] uppercase tracking-wider font-semibold text-muted-foreground">Full Name</FormLabel>
+                        <FormControl>
+                          <Input placeholder="John Doe" className="rounded-none h-11" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="organisation"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-[11px] uppercase tracking-wider font-semibold text-muted-foreground">Organisation</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Institution or Company Name" className="rounded-none h-11" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <FormField
+                  control={form.control}
+                  name="requirement"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-[11px] uppercase tracking-wider font-semibold text-muted-foreground">Primary Requirement</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger className="rounded-none h-11">
+                            <SelectValue placeholder="Select requirement type" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="gov">Government / Defence Execution</SelectItem>
+                          <SelectItem value="workforce">Workforce Mobilisation</SelectItem>
+                          <SelectItem value="legal">Legal Support Outsourcing</SelectItem>
+                          <SelectItem value="tech">Technology / Digital Support</SelectItem>
+                          <SelectItem value="other">Other Outsourcing Needs</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-[11px] uppercase tracking-wider font-semibold text-muted-foreground">Corporate Email</FormLabel>
+                        <FormControl>
+                          <Input placeholder="john@company.com" className="rounded-none h-11" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="phone"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-[11px] uppercase tracking-wider font-semibold text-muted-foreground">Contact Number</FormLabel>
+                        <FormControl>
+                          <Input placeholder="+91 XXX XXX XXXX" className="rounded-none h-11" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <FormField
+                  control={form.control}
+                  name="message"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-[11px] uppercase tracking-wider font-semibold text-muted-foreground">Operational Details (Optional)</FormLabel>
+                      <FormControl>
+                        <Textarea
+                          placeholder="Describe the scope of work or compliance requirements..."
+                          className="rounded-none min-h-[90px] resize-none"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <Button
+                  type="submit"
+                  disabled={submitContact.isPending}
+                  className="w-full rounded-none bg-primary hover:bg-primary/90 text-white uppercase tracking-widest text-xs h-12 font-semibold mt-2"
+                >
+                  {submitContact.isPending ? "Submitting..." : "Submit Enquiry"}
+                </Button>
+              </form>
+            </Form>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
