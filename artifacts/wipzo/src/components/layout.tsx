@@ -35,7 +35,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             : "bg-background border-border/50"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 h-16 grid grid-cols-[1fr_auto_1fr] items-center gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 grid grid-cols-[auto_1fr_auto] items-center gap-6">
 
           {/* Left: Logo */}
           <Link href="/" className="flex flex-col items-start leading-none cursor-pointer group w-fit">
@@ -47,8 +47,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </span>
           </Link>
 
-          {/* Center: Nav links — always truly centered */}
-          <nav className="hidden md:flex items-center gap-6">
+          {/* Center: Nav links — truly centered in flex column */}
+          <nav className="hidden md:flex items-center justify-center gap-5">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
