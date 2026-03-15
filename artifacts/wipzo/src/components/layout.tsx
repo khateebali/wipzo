@@ -35,7 +35,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             : "bg-background border-border/50"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 grid grid-cols-[auto_1fr_auto] items-center gap-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
 
           {/* Left: Logo */}
           <Link href="/" className="flex flex-col items-start leading-none cursor-pointer group w-fit">
@@ -64,20 +64,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
 
-          {/* Right: CTA */}
-          <div className="hidden md:flex items-center justify-end">
-            <Link href="/contact">
-              <Button
-                size="sm"
-                className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-none font-semibold tracking-widest text-[11px] uppercase px-5 h-9 shadow-none transition-colors duration-150"
-              >
-                Request Proposal
-              </Button>
-            </Link>
-          </div>
-
-          {/* Mobile: hamburger aligned right */}
-          <div className="md:hidden col-start-3 flex justify-end">
+          {/* Mobile: hamburger */}
+          <div className="md:hidden flex justify-end">
             <button
               className="text-primary p-1.5 -mr-1"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
