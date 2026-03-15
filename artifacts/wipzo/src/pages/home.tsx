@@ -107,19 +107,19 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x-0 md:divide-x divide-border">
             <div className="flex flex-col items-center text-center px-4">
-              <span className="text-4xl md:text-5xl font-display font-extrabold text-primary mb-2">500+</span>
+              <span className="text-2xl md:text-3xl font-display font-extrabold text-primary mb-2">500+</span>
               <span className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Professionals Deployed</span>
             </div>
             <div className="flex flex-col items-center text-center px-4">
-              <span className="text-4xl md:text-5xl font-display font-extrabold text-primary mb-2">Pan-India</span>
+              <span className="text-2xl md:text-3xl font-display font-extrabold text-primary mb-2">Pan-India</span>
               <span className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Multi-State Operations</span>
             </div>
             <div className="flex flex-col items-center text-center px-4">
-              <span className="text-4xl md:text-5xl font-display font-extrabold text-primary mb-2">Ministry</span>
+              <span className="text-2xl md:text-3xl font-display font-extrabold text-primary mb-2">Ministry</span>
               <span className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Level Project Execution</span>
             </div>
             <div className="flex flex-col items-center text-center px-4">
-              <span className="text-4xl md:text-5xl font-display font-extrabold text-primary mb-2">20%</span>
+              <span className="text-2xl md:text-3xl font-display font-extrabold text-primary mb-2">20%</span>
               <span className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Efficiency Improvement</span>
             </div>
           </div>
