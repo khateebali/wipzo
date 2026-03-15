@@ -8,6 +8,15 @@ export default function Home() {
     <div className="w-full">
       {/* HERO SECTION */}
       <section className="relative min-h-[85vh] flex items-center bg-primary overflow-hidden">
+        {/* Top-right Request Proposal button */}
+        <div className="absolute top-6 right-6 sm:right-10 z-20">
+          <Link href="/contact">
+            <Button className="rounded-none bg-accent hover:bg-accent/90 text-primary font-bold h-10 px-6 text-xs uppercase tracking-widest shadow-none">
+              Request Proposal
+            </Button>
+          </Link>
+        </div>
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-20">
           
           <div className="text-white space-y-8 max-w-2xl">
