@@ -1,0 +1,39 @@
+name: Deploy Wipzo
+
+on:
+  push:
+    branches:
+
+      - main
+
+jobs:
+  deploy:
+    runs-on: u
+buntu-latest
+    steps:
+      - name: Deploy 
+to Wipzo Server
+        uses: appleboy/ssh-ac
+tion@master
+        with:
+          host: ${{
+ secrets.WIPZO_SERVER_HOST }}
+          usern
+ame: ${{ secrets.WIPZO_SERVER_USER }}
+       
+   key: ${{ secrets.WIPZO_SERVER_SSH_KEY }}
+ 
+         port: ${{ secrets.WIPZO_SERVER_PORT 
+}}
+          script: |
+            cd /root/A
+sset-Manager
+            git pull origin main
+
+            PORT=3000 BASE_PATH=/ pnpm --fil
+ter @workspace/wipzo run build
+            cp
+ -r /root/Asset-Manager/artifacts/wipzo/dist/
+public/* /var/www/html/
+
+

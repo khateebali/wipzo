@@ -43,7 +43,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               WIPZO
             </span>
             <span className="text-[9px] tracking-[0.3em] text-muted-foreground font-semibold uppercase mt-[2px]">
-              Enterprises
+              
             </span>
           </Link>
 
@@ -118,7 +118,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   WIPZO
                 </span>
                 <span className="text-xs tracking-[0.25em] text-white/60 font-semibold mt-1">
-                  ENTERPRISES
+                  
                 </span>
               </div>
               <p className="text-white/70 text-sm max-w-sm leading-relaxed">
@@ -150,7 +150,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
           </div>
           <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-xs text-white/50">
-            <p>© {new Date().getFullYear()} Wipzo Enterprises. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} Wipzo. All rights reserved.</p>
             <div className="flex space-x-6 mt-4 md:mt-0">
               <span className="hover:text-white cursor-pointer transition-colors">Privacy Policy</span>
               <span className="hover:text-white cursor-pointer transition-colors">Terms of Service</span>

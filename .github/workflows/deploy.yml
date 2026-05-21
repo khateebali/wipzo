@@ -4,20 +4,86 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 jobs:
-  deploy:
+  build-and-deploy:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Deploy to Wipzo Server
-        uses: appleboy/ssh-action@master
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          host: ${{ secrets.WIPZO_SERVER_HOST }}
-          username: ${{ secrets.WIPZO_SERVER_USER }}
-          key: ${{ secrets.WIPZO_SERVER_SSH_KEY }}
-          port: ${{ secrets.WIPZO_SERVER_PORT }}
-          script: |
-            cd /root/Asset-Manager
-            git pull origin main
-            PORT=3000 BASE_PATH=/ pnpm --filter @workspace/wipzo run build
-            cp -r /root/Asset-Manager/artifacts/wipzo/dist/public/* /var/www/html/
+          node-version: 24
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: latest
+
+      - name: Install dependencies
+        run: pnpm install --ignore-scripts
+
+      - name: Build Wipzo app
+        run: |
+          PORT=3000 BASE_PATH=/ pnpm --filter @workspace/wipzo run build
+
+      - name: Detect build output
+        run: |
+          echo "Checking build output..."
+          find artifacts/wipzo -maxdepth 4 -type d -name dist -print
+          test -f artifacts/wipzo/dist/public/index.html || test -f artifacts/wipzo/dist/index.html
+
+      - name: Prepare deploy folder
+        run: |
+          mkdir -p deploy-package
+
+          if [ -f artifacts/wipzo/dist/public/index.html ]; then
+            cp -a artifacts/wipzo/dist/public/. deploy-package/
+          elif [ -f artifacts/wipzo/dist/index.html ]; then
+            cp -a artifacts/wipzo/dist/. deploy-package/
+          else
+            echo "No valid build output found"
+            exit 1
+          fi
+
+          test -f deploy-package/index.html
+          ls -lah deploy-package
+
+      - name: Prepare SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.WIPZO_SERVER_SSH_KEY }}" > ~/.ssh/wipzo_key
+          chmod 600 ~/.ssh/wipzo_key
+          ssh-keyscan -p "${{ secrets.WIPZO_SERVER_PORT }}" "${{ secrets.WIPZO_SERVER_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Create release directory
+        run: |
+          RELEASE="release-${GITHUB_SHA}"
+          ssh -i ~/.ssh/wipzo_key -p "${{ secrets.WIPZO_SERVER_PORT }}" \
+            "${{ secrets.WIPZO_SERVER_USER }}@${{ secrets.WIPZO_SERVER_HOST }}" \
+            "mkdir -p /var/www/wipzo/releases/$RELEASE"
+
+      - name: Upload build to release
+        run: |
+          RELEASE="release-${GITHUB_SHA}"
+          rsync -az --delete \
+            -e "ssh -i ~/.ssh/wipzo_key -p ${{ secrets.WIPZO_SERVER_PORT }}" \
+            deploy-package/ \
+            "${{ secrets.WIPZO_SERVER_USER }}@${{ secrets.WIPZO_SERVER_HOST }}:/var/www/wipzo/releases/$RELEASE/"
+
+      - name: Activate release
+        run: |
+          RELEASE="release-${GITHUB_SHA}"
+          ssh -i ~/.ssh/wipzo_key -p "${{ secrets.WIPZO_SERVER_PORT }}" \
+            "${{ secrets.WIPZO_SERVER_USER }}@${{ secrets.WIPZO_SERVER_HOST }}" \
+            "test -f /var/www/wipzo/releases/$RELEASE/index.html && \
+             ln -sfn /var/www/wipzo/releases/$RELEASE /var/www/wipzo/current && \
+             readlink -f /var/www/wipzo/current && \
+             ls -lah /var/www/wipzo/current"

@@ -65,9 +65,16 @@ export default function Contact() {
               <div>
                 <h3 className="text-lg font-display font-bold text-foreground mb-4 uppercase tracking-wider">Corporate Office</h3>
                 <div className="space-y-4 text-muted-foreground">
-                  <p className="flex items-center"><Building2 className="w-5 h-5 mr-4 text-primary" /> Wipzo Enterprises HQ, India</p>
-                  <p className="flex items-center"><Mail className="w-5 h-5 mr-4 text-primary" /> engagements@wipzo.com</p>
+                  <p className="flex items-center"><Building2 className="w-5 h-5 mr-4 text-primary" /> Wipzo HQ, India</p>
+                  <p className="flex items-center"><Mail className="w-5 h-5 mr-4 text-primary" /> info@wipzo.in</p>
                   <p className="flex items-center"><Phone className="w-5 h-5 mr-4 text-primary" /> Request via portal for formal callback</p>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-lg font-display font-bold text-foreground mb-4 uppercase tracking-wider">Branch Office</h3>
+                <div className="space-y-4 text-muted-foreground">
+                  <p className="flex items-start"><Building2 className="w-5 h-5 mr-4 mt-0.5 text-primary shrink-0" /> M-3, Kisan Bazar, Vibhuti Khand, Gomti Nagar, Lucknow - 226010</p>
                 </div>
               </div>
             </div>

@@ -54,7 +54,7 @@ export default function Home() {
               Structured Government Execution & Global Business Support
             </h1>
             <p className="text-lg md:text-xl text-white/70 leading-relaxed font-light">
-              Wipzo Enterprises delivers disciplined operational execution for government institutions and structured outsourcing support for global organisations.
+              Wipzo delivers disciplined operational execution for government institutions and structured outsourcing support for global organisations.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
               <Link href="/government-projects">
@@ -94,7 +94,7 @@ export default function Home() {
           <div className="max-w-3xl mb-16">
             <h2 className="text-3xl font-display font-bold text-foreground mb-6">Built on Operational Discipline</h2>
             <p className="text-muted-foreground text-lg leading-relaxed">
-              Wipzo Enterprises is an operations-focused organisation delivering structured workforce deployment, government project execution, and global business support services. Built through large-scale defence and institutional assignments across India, the company operates under compliance-driven systems, defined reporting structures, and disciplined workforce management.
+              Wipzo is an operations-focused organisation delivering structured workforce deployment, government project execution, and global business support services. Built through large-scale defence and institutional assignments across India, the company operates under compliance-driven systems, defined reporting structures, and disciplined workforce management.
             </p>
           </div>
 
@@ -292,7 +292,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-display font-bold text-foreground mb-4">Leadership Framework</h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-10">
-            Wipzo Enterprises is led by a multidisciplinary leadership team combining operational execution, legal governance, technology architecture, and strategic brand development.
+            Wipzo is led by a multidisciplinary leadership team combining operational execution, legal governance, technology architecture, and strategic brand development.
           </p>
           <Link href="/leadership">
             <Button className="rounded-none bg-primary hover:bg-primary/90 text-white uppercase tracking-wider text-xs px-8 py-6">

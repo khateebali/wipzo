@@ -9,10 +9,10 @@ export default function Leadership() {
     },
     {
       name: "Mohammad Junaid",
-      role: "Head",
+      role: "Consulting Head",
       domain: "Legal Process & Compliance",
       image: `${import.meta.env.BASE_URL}images/leader-2.png`,
-      bio: "Directing the Legal Support division, Junaid ensures that all internal operations and external outsourcing deployments are audit-ready. He architects the stringent documentation and governance protocols that define Wipzo's corporate reliability."
+      bio: "Delivered structured legal support across contract drafting, compliance, arbitration assistance, IP documentation, and paralegal operations."
     },
     {
       name: "Md. Ali Niazi",
@@ -23,11 +23,11 @@ export default function Leadership() {
     },
     {
       name: "Avisha Saxena",
-      role: "Head",
-      domain: "Brand Strategy, Marketing & Growth",
+      role: "President",
+      domain: "Strategy, Client Partnerships & Growth",
       image: `${import.meta.env.BASE_URL}images/leader-4.png`,
-      bio: "Avisha controls Wipzo's market positioning and drives the global outreach strategy. She aligns the company's institutional pedigree with the specific needs of international corporate clients seeking outsourced digital and performance support."
-    }
+      bio: "Avisha Saxena leads strategic growth, client partnerships, and business positioning at Wipzo. With over 10 years of experience in branding, strategic positioning, integrated marketing, and client development, she brings expertise across global consumer, technology, media, and government-linked mandates. At Wipzo, she serves as the central client gateway — working closely with stakeholders to understand business needs, align opportunities with the right experts, and drive brand positioning, market visibility, and sustainable growth through structured, cross-functional execution."
+    },
   ];
 
   return (
@@ -43,26 +43,17 @@ export default function Leadership() {
 
       <section className="py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             {leaders.map((leader, i) => (
-              <div key={i} className="flex flex-col group">
-                <div className="aspect-[4/5] w-full relative bg-muted mb-6 overflow-hidden border border-border">
-                  <img 
-                    src={leader.image} 
-                    alt={leader.name} 
-                    className="object-cover w-full h-full grayscale group-hover:grayscale-0 transition-all duration-700"
-                  />
+              <div key={i} className="border border-border p-8 bg-card">
+                <h2 className="text-2xl font-display font-bold text-foreground">{leader.name}</h2>
+                <div className="mt-2 mb-5 pb-5 border-b border-border">
+                  <span className="text-sm font-semibold uppercase tracking-wider text-primary">{leader.role}</span>
+                  <span className="text-sm font-medium text-muted-foreground ml-2">— {leader.domain}</span>
                 </div>
-                <div>
-                  <h2 className="text-2xl font-display font-bold text-foreground">{leader.name}</h2>
-                  <div className="mt-2 mb-4 pb-4 border-b border-border">
-                    <span className="text-sm font-semibold uppercase tracking-wider text-primary">{leader.role}</span>
-                    <span className="text-sm font-medium text-muted-foreground ml-2">— {leader.domain}</span>
-                  </div>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {leader.bio}
-                  </p>
-                </div>
+                <p className="text-muted-foreground leading-relaxed">
+                  {leader.bio}
+                </p>
               </div>
             ))}
           </div>

@@ -18,9 +18,13 @@ export function useSubmitContact() {
   
   return useMutation({
     mutationFn: async (data: ContactFormData) => {
-      // Simulate network request for the static frontend
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      return data;
+      const res = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error("Submission failed");
+      return res.json();
     },
     onSuccess: () => {
       toast({

@@ -10,7 +10,7 @@ export default function About() {
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-display font-bold tracking-tight mb-6">Institutional Pedigree. Operational Precision.</h1>
             <p className="text-xl text-white/70 font-light leading-relaxed">
-              Wipzo Enterprises operates at the intersection of government execution and structured corporate outsourcing, providing reliable frameworks for complex deployments.
+              Wipzo operates at the intersection of government execution and structured corporate outsourcing, providing reliable frameworks for complex deployments.
             </p>
           </div>
         </div>
@@ -23,7 +23,7 @@ export default function About() {
               <h2 className="text-3xl font-display font-bold text-foreground mb-6">Our Foundation</h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>
-                  Wipzo Enterprises was established with a singular focus: to bring structured discipline to operational deployment and support services. Originating from large-scale workforce provisions for Indian government and defence-aligned entities, we have built systems that prioritise compliance, reporting, and operational continuity.
+                  Wipzo was established with a singular focus: to bring structured discipline to operational deployment and support services. Originating from large-scale workforce provisions for Indian government and defence-aligned entities, we have built systems that prioritise compliance, reporting, and operational continuity.
                 </p>
                 <p>
                   Today, those same institutional frameworks are applied to our global business outsourcing division. Whether deploying 500+ personnel for a government mandate or establishing a dedicated legal processing team for an international firm, our approach remains identical: defined SOPs, stringent governance, and measured execution.

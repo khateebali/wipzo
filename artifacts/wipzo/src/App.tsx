@@ -11,6 +11,7 @@ import Services from "./pages/services";
 import GovernmentProjects from "./pages/government-projects";
 import Leadership from "./pages/leadership";
 import Contact from "./pages/contact";
+import Admin from "./pages/admin";
 
 const queryClient = new QueryClient();
 
@@ -24,6 +25,7 @@ function Router() {
         <Route path="/government-projects" component={GovernmentProjects} />
         <Route path="/leadership" component={Leadership} />
         <Route path="/contact" component={Contact} />
+        <Route path="/admin" component={Admin} />
         <Route component={NotFound} />
       </Switch>
     </Layout>
